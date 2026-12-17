@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gerenciamento_estado_geral/classes/counter_state.dart';
 
 void main() {
   runApp(const MyApp());
@@ -26,6 +27,24 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+  final counterState = CounterState();
+
+  @override
+  initState() {
+    counterState.addListener(callback);
+    super.initState();
+  }
+
+  @override
+  dispose() {
+    counterState.removeListener(callback);
+    super.dispose();
+  }
+
+  void callback() {
+    setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -34,8 +53,8 @@ class _MyHomePageState extends State<MyHomePage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text('Valor do estado'),
-            ElevatedButton(onPressed: () {}, child: const Text('Incrementar')),
+            Text('Valor do estado: ${counterState.counter}'),
+            ElevatedButton(onPressed: () => counterState.increment(), child: const Text('Incrementar')),
           ],
         ),
       ),
