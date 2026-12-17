@@ -28,6 +28,17 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(appBar: AppBar(title: Text('Gerenciamento de Estado')));
+    return Scaffold(
+      appBar: AppBar(title: Text('Gerenciamento de Estado')),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text('Valor do estado'),
+            ElevatedButton(onPressed: () {}, child: const Text('Incrementar')),
+          ],
+        ),
+      ),
+    );
   }
 }
